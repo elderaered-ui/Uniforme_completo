@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uniforme completo</title> 
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e8e5dc;
+            color: #252525;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #292929;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 42px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        header p {
+            color: #c5c5c5;
+        }
+
+        nav {
+            background-color: #9b2929;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ffcc80;
+        }
+
+        section {
+            padding: 45px 10%;
+        }
+
+        .texto-transicion {
+            color: #8c2525;
+            margin-bottom: 20px;
+            font-size: 30px;
+            opacity: 0;
+            animation: aparecer 2s ease forwards;
+        }
+            @keyframes aparecer {
+            from {
+                opacity: 0;
+            }
+            to { 
+                opacity:1;
+            }
+        }
+
+        .portada {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            background-color: #d6d1c5;
+        }
+
+        .portada img {
+            width: 45%;
+            height: 350px;
+            object-fit: cover;
+
+            clip-path: polygon(
+                10% 0%, 100% 0%,
+                90% 100%, 0% 85%
+            );
+        }
+
+        .portada-texto {
+            flex: 1;
+        }
+
+        .portada-texto h2 {
+            font-size: 38px;
+        }
+
+        .alerta {
+            background-color: #8c2525;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .problemas {
+            background-color: #f4f1e9;
+        }
+
+        .problemas ul {
+            padding-left: 25px;
+        }
+
+        .problemas li {
+            margin: 12px 0;
+        }
+
+        .galeria {
+            background-color: #d6d1c5;
+        }
+
+        .imagenes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            opacity: 0.4;
+        }
+
+        .imagenes img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border: 5px solid white;
+            filter: grayscale(40%);
+            transition: 0.3s;
+        }
+
+        .imagenes img:hover {
+            transform: scale(1.04);
+            filter: grayscale(0%);
+        }
+
+        .formulario {
+            background-color: #f4f1e9;
+        }
+
+        form {
+            max-width: 600px;
+            margin: auto;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: 1px solid #aaa;
+            border-radius: 4px;
+            font-size: 15px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background-color: #8c2525;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #5e1717;
+        }
+
+        footer {
+            background-color: #292929;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media (max-width: 700px) {
+            .portada {
+                flex-direction: column;
+            }
+
+            .portada img {
+                width: 100%;
+            }
+
+            .imagenes {
+                grid-template-columns: 1fr;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+        }
+
+.multimedia {
+    background-color: #d6d1c5;
+    text-align: center;
+}
+
+.multimedia-contenido {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.multimedia iframe {
+    border: 3px solid #8c2525;
+    border-radius: 8px;
+    background-color: white;
+}
+
+.animaciones {
+    background-color: #f4f1e9;
+    padding: 25px;
+    border-radius: 8px;
+    width: 320px;
+}
+
+.botones {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 35px;
+}
+
+.btn {
+    padding: 10px 15px;
+    font-size: 14px;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    border: none;
+}
+
+.btn:hover {
+    opacity: 0.8;
+}
+
+input[type="radio"] {
+    display: none;
+}
+
+.figura {
+    width: 100px;
+    height: 100px;
+    margin: auto;
+    background-color: #3498db;
+    border-radius: 10px;
+}
+
+#r1:checked ~ .figura {
+    animation: latido 1s infinite alternate;
+}
+
+#r2:checked ~ .figura {
+    animation: girar 1s infinite linear;
+}
+#r3:checked ~ .figura {
+    animation: estirar 1s infinite alternate;
+}
+
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>CETIs128</h1>
+        <marquee behavior="scroll" direction="left" scrollamount="6"> Un reportaje sobre el deterioro de la infraestructura</marquee>
+    </header>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#problemas">Problemas</a>
+        <a href="#galeria">Galería</a>
+        <a href="#denuncia">Reportes</a>
+        <a href="#multimedia">Multimedia</a>
+    </nav>
+
+    <section class="portada" id="inicio">
+
+        <img src="imagenes/escuela.jpg.jpg" alt="Instalaciones deterioradas de una escuela">
+
+        <div class="portada-texto">
+            <h2>Uniforme completo...</h2>
+
+            <p>
+                Entre los estudiantes de esta institución es común hablar de las exigencias que hacen sobre la vestimenta de los estudiantes mientras las instalaciones se encuentran en un pobre estado.
+            </p>
+
+            <br>
+
+            <p>
+                Mientras se habla constantemente de mejorar la educación...
+            </p>
+        </div>
+
+    </section>
+
+    <div class="alerta">
+    </div>
+
+    <section class="problemas" id="problemas">
+
+        <p class="texto-transicion">El estado de nuestras instalaciones</p>
+
+        <p>
+            La situación de muchas escuelas refleja un problema
+            que va mucho más allá de la apariencia de sus edificios.
+            Estas son algunas de las condiciones que enfrentan
+            diariamente los estudiantes especificamente en el CETIs128:
+        </p>
+
+        <ul>
+            <li>Paredes deterioradas.</li>
+            <li>Baños sin agua y sin cerraduras.</li>
+            <li>puertas que apenas se sostienen.</li>
+            <li>Falta de ventilación y aire acondicionado.</li>
+            <li>Pupitres rotos y mobiliario insuficiente.</li>
+            <li>Áreas deportivas abandonadas.</li>
+            <li>Falta de mantenimiento y limpieza.</li>
+        </ul>
+
+    </section>
+
+
+    <section class="galeria" id="galeria">
+
+        <p class="texto-transicion">Pruebas fotográficas</p>
+
+        <p>
+            Una pequeña colección de evidencias que demuestra
+            el pobre estado de la infraestructura en el que se desarrolla la vida escolar.
+        </p>
+
+        <br>
+
+        <div class="imagenes">
+
+            <img src="imagenes/foto1.jpeg" alt="Salón deteriorado">
+            <img src="imagenes/foto2.jpeg" alt="Baños de la escuela">
+            <img src="imagenes/foto3.jpeg" alt="Pupitres dañados">
+        </div>
+
+    </section>
+
+
+<section class="multimedia" id="multimedia">
+
+    <h2>Contenido multimedia</h2>
+
+    <p>
+        Un pequeño recorrido audiovisual por nuestra institución.
+    </p>
+
+    <div class="multimedia-contenido">
+
+        <div>
+            <h3>Audio institucional (Anónimo)</h3>
+
+            <iframe
+                src="audio.html"
+                width="300px"
+                height="100px">
+            </iframe>
+        </div>
+
+        <div>
+            <h3>La caída del llamas (2007)</h3>
+
+            <iframe
+                src="video.html"
+                width="350px"
+                height="250px">
+            </iframe>
+        </div>
+
+        <div>
+            <h3>animación de alta calidad</h3>
+            <iframe src="animacion.html"
+        width="350px"
+        height="300px">
+            </iframe>
+        </div>
+
+            <div class="figura"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+    <section class="formulario" id="denuncia">
+
+        <h2>Formulario de denuncia</h2>
+
+        <p>
+            Deja tu grano de arena llenando este formulario con tu experiencia.
+        </p>
+
+        <form onsubmit="mostrarReporte(event)">
+
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="nombre"
+                   placeholder="Escribe tu nombre" required>
+
+            <label for="problema">Principal problema:</label>
+
+            <select id="problema" name="problema" required>
+                <option value="">Selecciona una opción</option>
+                <option>Instalaciones descuidadas</option>
+                <option>Falta de agua</option>
+                <option>Falta de electricidad</option>
+                <option>Baños en mal estado</option>
+                <option>Falta de mobiliario</option>
+                <option>Otros problemas</option>
+            </select>
+
+            <label for="opinion">Describe la situación:</label>
+
+            <textarea id="opinion" name="opinion" rows="5"
+                placeholder="cuéntanos más lo que sucede en tu escuela..."
+                required></textarea>
+
+            <button type="submit">Enviar</button>
+
+        </form>
+        <div id="resultado"></div>
+    
+<script>
+    function mostrarReporte(event) {
+        event.preventDefault();
+
+        let nombre = document.getElementById("nombre").value;
+        let problema = document.getElementById("problema").value;
+        let opinion = document.getElementById("opinion").value;
+
+        document.getElementById("resultado").innerHTML = `
+            <h3>Reporte enviado</h3>
+            <p><strong>Nombre:</strong> ${nombre}</p>
+            <p><strong>Problema:</strong> ${problema}</p>
+            <p><strong>Opinión:</strong> ${opinion}</p>
+        `;
+    }
+</script>
+    </section>
+</body>
+</html>

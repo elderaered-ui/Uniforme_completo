@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Animación</title>
+
+    <style>
+        body {
+            text-align: center;
+            background-color: azure;
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        input {
+            display: none;
+        }
+
+        .botones {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .pelota {
+            width: 80px;
+            height: 80px;
+            background-color: red;
+            border-radius: 50%;
+            margin: 50px auto;
+        }
+
+        #r1:checked ~ .pelota {
+            animation: saltar 1s infinite alternate;
+        }
+
+        #r2:checked ~ .pelota {
+            animation: girar 1s infinite linear;
+        }
+
+        #r3:checked ~ .pelota {
+            animation: cambiar 1s infinite alternate;
+        }
+
+        @keyframes saltar {
+            100% {
+                transform: translateY(-50px);
+            }
+        }
+
+        @keyframes girar {
+            100% {
+                transform: rotate(360deg);
+                border-radius: 10%;
+            }
+        }
+
+        @keyframes cambiar {
+            100% {
+                background-color: blue;
+                transform: scale(1.5);
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h2>Animaciones</h2>
+
+    <input type="radio" name="animacion" id="r1">
+    <input type="radio" name="animacion" id="r2">
+    <input type="radio" name="animacion" id="r3">
+
+    <div class="botones">
+
+        <label for="r1" class="btn" style="background-color: red">
+            Saltar
+        </label>
+
+        <label for="r2" class="btn" style="background-color: green">
+            Girar
+        </label>
+
+        <label for="r3" class="btn" style="background-color: blue">
+            Crecer
+        </label>
+
+    </div>
+
+    <div class="pelota"></div>
+
+</body>
+</html>
